@@ -5,10 +5,16 @@
 //  $password = "M3nd0z@2020.";
 //  $dbname = "droopyst_testFinanciera";
  // Configuración de la base de datos
- define('DB_HOST', 'mariadb');
- define('DB_NAME', 'droopyst_testFinanciera');
- define('DB_USER', 'droopyst_test');
- define('DB_PASS', 'M3nd0z@2020.');
+ //define('DB_HOST', 'mariadb');
+ //define('DB_NAME', 'droopyst_testFinanciera');
+ //define('DB_USER', 'droopyst_test');
+ //define('DB_PASS', 'M3nd0z@2020.');
+
+  define('DB_HOST', 'localhost:3306');
+ define('DB_NAME', 'FinancieraDB');
+ define('DB_USER', 'root');
+ define('DB_PASS', 'nore');
+ 
 // Configuración de zona horaria
 date_default_timezone_set('America/Mexico_City');
 

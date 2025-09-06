@@ -54,8 +54,11 @@ include 'views/nav_menu.php';
                                 <select class="form-select" name="tipo_documento" required>
                                     <option value="">Seleccione...</option>
                                     <option value="ine">INE</option>
+                                    <option value="curp">CURP</option>
                                     <option value="comprobante_domicilio">Comprobante de Domicilio</option>
                                     <option value="foto_cliente">Fotografía del Cliente</option>
+                                    <option value="datosaval">Datos de aval idem</option>
+                                    <option value="garantias">Garantías(Artículos)</option>
                                     <option value="otros">Otros</option>
                                 </select>
                             </div>

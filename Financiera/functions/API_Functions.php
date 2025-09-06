@@ -81,17 +81,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             telefono, 
             genero,
             id_vendedor,
-            ruta_firma
-        ) VALUES (?, ?, ?, ?, ?, ?, ?)");
+            ruta_firma,
+            Nombre,
+            Ap_Paterno,
+            Ap_Materno
+
+        ) VALUES (?, ?, ?, ?, ?, ?, ?,?,?,?)");
         
         $stmt->execute([
-            $_POST['nombre_completo'],
+            $_POST['nombreCompleto'],
             $_POST['fecha_nacimiento'],
             $_POST['email'],
             $_POST['telefono'],
             $_POST['genero'],
             $id_vendedor,
-            $nombre_firma
+            $nombre_firma,
+            $_POST['nombre'],
+            $_POST['ApPat'],
+            $_POST['ApMat'],
         ]);
         
         $cliente_id = $conn->lastInsertId();
@@ -515,7 +522,10 @@ function procesarFirma($firma_data, $id) {
 function validarDatosRequeridos($datos) {
     $camposRequeridos = [
         // Datos básicos
-        'nombre_completo' => 'Nombre completo',
+        'nombre'=> 'Nombre',
+        'ApPat'=> 'ApPaterno',
+        'ApMat'=> 'ApMaterno',
+        'nombreCompleto' => 'Nombre completo',
         'fecha_nacimiento' => 'Fecha de nacimiento',
         'email' => 'Email',
         'telefono' => 'Teléfono',

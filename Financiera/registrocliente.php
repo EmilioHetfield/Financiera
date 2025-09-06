@@ -54,24 +54,29 @@ include 'views/nav_menu.php';
                                     <!-- Datos personales -->
                                     <div class="row">
                                         <div class="col-md-6">
-                                            <div class="mb-3">
-                                                <label for="nombre_completo" class="form-label">Nombre Completo *</label>
-                                                <input type="text" class="form-control" id="nombre_completo"
-                                                    name="nombre_completo" required>
-                                                <div class="invalid-feedback">Por favor ingrese el nombre completo</div>
+                                             <div class="mb-3">
+                                                <label for="nombre" class="form-label">Nombre *</label>
+                                                <input type="text" class="form-control" id="nombre"
+                                                    name="nombre"  onkeyup="nombreCompletoAutomatico()" value="<?php echo htmlspecialchars($nombreComp); ?>" required>
+                                                <div class="invalid-feedback">Por favor ingrese el nombre del cliente</div>
                                             </div>
-
-                                            <div class="mb-3">
-                                                <label for="fecha_nacimiento" class="form-label">Fecha de Nacimiento *</label>
-                                                <input type="date" class="form-control" id="fecha_nacimiento"
-                                                    name="fecha_nacimiento" required max="<?php echo date('Y-m-d'); ?>">
-                                                <div class="invalid-feedback">Por favor seleccione la fecha de nacimiento</div>
+                                             <div class="mb-3">
+                                                <label for="ApPat" class="form-label">Apellido Paterno*</label>
+                                                <input type="text" class="form-control" id="ApPat"
+                                                    name="ApPat"  onkeyup="nombreCompletoAutomatico()" value="<?php echo htmlspecialchars($nombreComp); ?>"required>
+                                                <div class="invalid-feedback">Por favor ingrese el Apellido Paterno *</div>
                                             </div>
-
+                                             <div class="mb-3">
+                                                <label for="ApMat" class="form-label">Apellido Materno</label>
+                                                <input type="text" class="form-control" id="ApMat"
+                                                    name="ApMat"  onkeyup="nombreCompletoAutomatico()" value="<?php echo htmlspecialchars($nombreComp); ?>" required>
+                                                <div class="invalid-feedback">Por favor ingrese el Apellido Materno *</div>
+                                            </div>
                                             <div class="mb-3">
-                                                <label for="email" class="form-label">Email *</label>
-                                                <input type="email" class="form-control" id="email" name="email" required>
-                                                <div class="invalid-feedback">Por favor ingrese un email válido</div>
+                                                <label for="nombreCompleto" class="form-label">Nombre Completo</label>
+                                                <input type="text" class="form-control" id="nombreCompleto"
+                                                    name="nombreCompleto" readonly>
+                                                <!--div class="invalid-feedback">Por favor ingrese el nombre completo</div-->
                                             </div>
                                         </div>
 
@@ -92,6 +97,18 @@ include 'views/nav_menu.php';
                                                     <option value="F">Femenino</option>
                                                 </select>
                                                 <div class="invalid-feedback">Por favor seleccione el género</div>
+                                            </div>
+                                              <div class="mb-3">
+                                                <label for="fecha_nacimiento" class="form-label">Fecha de Nacimiento *</label>
+                                                <input type="date" class="form-control" id="fecha_nacimiento"
+                                                    name="fecha_nacimiento" required max="<?php echo date('Y-m-d'); ?>">
+                                                <div class="invalid-feedback">Por favor seleccione la fecha de nacimiento</div>
+                                            </div>
+
+                                            <div class="mb-3">
+                                                <label for="email" class="form-label">Email *</label>
+                                                <input type="email" class="form-control" id="email" name="email" required>
+                                                <div class="invalid-feedback">Por favor ingrese un email válido</div>
                                             </div>
                                         </div>
                                     </div>
@@ -838,6 +855,15 @@ function calcularPagos() {
     document.getElementById(id).addEventListener('change', calcularPagos);
 });
 
+//Nombre Completo
+function nombreCompletoAutomatico(){
+    const nombre = document.getElementById("nombre").value;
+    const apPat = document.getElementById("ApPat").value;
+    const apMat = document.getElementById("ApMat").value;
+    const nombreComp = (nombre+' '+apPat+ ' '+apMat);
+    document.getElementById("nombreCompleto").value = nombreComp;
+}
+
 // Agregar después del JavaScript existente
 document.addEventListener('DOMContentLoaded', function() {
     // Validación de RFC
@@ -1189,6 +1215,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 });
+
 </script>
 
 </body>

@@ -75,4 +75,4 @@ try {
     header('Location: ../editar_cliente.php?id=' . $cliente_id . '&error=' . urlencode($e->getMessage()));
     exit;
 }
-?> 
+?>

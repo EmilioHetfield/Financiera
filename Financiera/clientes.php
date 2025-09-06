@@ -1,6 +1,7 @@
 <?php
 require_once 'config.php';
 require_once 'functions/session_handler.php';
+include 'functions/dashboard_queries.php';
 checkSession();
 
 // Obtener el tipo de usuario y su ID
@@ -59,6 +60,32 @@ error_log("Tipo de usuario: " . $_SESSION['user']['tipo_usuario']);
 include 'views/head.php';
 include 'views/header.php';
 include 'views/nav_menu.php';
+
+$stmt = $conn->prepare("SELECT DISTINCT Ap_Paterno AS AP FROM clientes") ;
+
+
+$stmt->execute();
+$result = $stmt->fetchAll(PDO::FETCH_ASSOC) ;
+
+$stmt   = $conn->prepare("SELECT DISTINCT Ap_Materno FROM clientes") ;
+
+
+$stmt->execute();
+$result2 = $stmt->fetchAll(PDO::FETCH_ASSOC) ;
+
+ $combinados = array_merge($result,$result2);
+ $listApellidos= array_unique($combinados); 
+ $listApellidos= array_values($listApellidos);
+
+
+function generaOpcionesAp($listApellidos){
+echo 'error al entrar';
+    foreach($listApellidos as $ap){
+        // $ap;
+        echo "<option value='".htmlspecialchars($ap)."'>". htmlspecialchars($ap)."</option>\n";
+    }
+}
+
 ?>
 
 <main id="main" class="main">
@@ -83,7 +110,38 @@ include 'views/nav_menu.php';
                                 <i class="bi bi-person-plus"></i> Nuevo Cliente
                             </a>
                         </h5>
+                        <!--Filtros-->
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <select id="selecdir" class="form-select">
+                                    <!--Recuperar datos de tabla Direcciones-->    
+                                    <option value="">Seleccionar Dirección</option>
+                                </select>
+                            </div>
+    
+                        </div>
 
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <select id="selectape" class="form-select">
+                                    <option value="">Seleccionar Apellidos</option>
+                                    <!--Recuperar datos de tabla Apellidos-->    
+                                   <!--?php generaOpcionesAp($listApellidos); ?-->
+                                </select>
+                            </div>
+
+                             <div class="col-md-3">
+                                <button id="btnFiltrar" class="btn btn-primary">
+                                    <i class="bi bi-filter"></i> Filtrar
+                                </button>
+                                <button id="btnLimpiar" class="btn btn-secondary">
+                                    <i class="bi bi-x-circle"></i> Limpiar
+                                </button>
+                            </div>
+                        </div>
+    
+</div>
+<!--EndFiltros-->
                         <?php if (isset($_SESSION['success'])): ?>
                             <div class="alert alert-success alert-dismissible fade show">
                                 <?php
@@ -361,6 +419,7 @@ include 'views/nav_menu.php';
                 return 'secondary';
         }
     }
+
 </script>
 
 <!-- Actualizar el modal para incluir la columna de acciones -->

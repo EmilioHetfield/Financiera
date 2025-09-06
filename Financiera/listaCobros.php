@@ -55,7 +55,16 @@ $pagos_pendientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Lista de Cobros Pendientes</h5>
-                        
+                         <!-- Genera Cobro Sig semana  -->
+
+                        <div class="row mb-3">
+                            <div class="col-md-3">
+                                <button class="btn btn-secondary" onclick="GeneraReporteSemanal()">
+                                    <i class="bi"></i> Genera Reporte Cobro
+                                </button>
+                            </div>
+                        </div>
+
                         <table class="table datatable">
                             <thead>
                                 <tr>

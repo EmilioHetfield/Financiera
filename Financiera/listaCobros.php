@@ -4,6 +4,9 @@ require_once 'config.php';
 include 'views/head.php';
 include 'views/header.php';
 include 'views/nav_menu.php';
+require './vendor/setasign/fpdf';
+
+
 
 // Verificar si el usuario está autenticado
 if (!isset($_SESSION['user_id'])) {
@@ -55,15 +58,15 @@ $pagos_pendientes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                 <div class="card">
                     <div class="card-body">
                         <h5 class="card-title">Lista de Cobros Pendientes</h5>
-                         <!-- Genera Cobro Sig semana  -->
+                           <!-- Genera Cobro Sig semana  -->
 
                         <div class="row mb-3">
                             <div class="col-md-3">
-                                <button class="btn btn-secondary" onclick="GeneraReporteSemanal()">
+                                <button class="btn btn-secondary" name="repSem" id="repSem" onclick="ReporteSemanal()">
+                                
                                     <i class="bi"></i> Genera Reporte Cobro
                                 </button>
                             </div>
-                        </div>
 
                         <table class="table datatable">
                             <thead>
@@ -284,4 +287,55 @@ document.getElementById('monto_pago').addEventListener('input', function(e) {
         document.querySelector('.btn-primary').disabled = false;
     }
 });
+
+ //Reporte semanal
+function ReporteSemanal(){
+    
+$sql = "SELECT 
+    " C.nombre_completo AS Nom, P.pago_por_periodo As Per, P.frecuencia_pago AS Fp FROM prestamos P " +
+        " JOIN clientes C ON C.id = P.cliente_id "+
+        " WHERE "+
+        " ( "+
+            " P.frecuencia_pago ='semanal'  "+
+                " AND DATE_ADD(P.fecha_ultimo_pago, INTERVAL TIMESTAMPDIFF(WEEK, P.fecha_ultimo_pago, CURDATE())+1 WEEK) "+
+                 " BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 7 DAY)  "+
+        " )"+ 
+        " OR "+
+        "( "+
+            "P.frecuencia_pago ='quincenal' "+
+            " AND DATE_ADD(P.fecha_ultimo_pago, INTERVAL((TIMESTAMPDIFF(DAY,P.fecha_ultimo_pago, CURDATE()) DIV 15) +1) *15 DAY) "+
+            " BETWEEN CURDATE() AND DATE_ADD(CURDATE(), INTERVAL 7 DAY)  "+
+        " ) AND P.estado <> 'Completado' AND P.estado_solicitud ='Aprobado' ";
+
+
+$stmt = $conn->prepare($sql);
+$stmt->execute();
+$pagosSig = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+//PDF Reporte Cobros
+$pdf = new FPDF();
+$pdf->AddPage();
+$pdf -> SetFont('Arial','B',16);
+$pdf ->Cell(0,10, 'Reporte de cobros de la proxima semana',0,1,'c');
+$pdf->Ln(5);
+
+$pdf->SetFont('Arial','B',14);
+$pdf ->Cell(50,10,'Cliente',1);
+$pdf ->Cell(50,10,'Monto',1);
+$pdf ->Cell(50,10,'Frecuancia',1);
+//$pdf ->Cell(50,10,'',1);
+$pdf>Ln();
+
+$pdf->SetFont('Arial','', 14);
+while($row  =$pagosSig->fetch_assoc()){
+$pdf ->Cell(50,10,$row['Nom'],1);
+$pdf ->Cell(50,10,row['Per'],1);
+$pdf ->Cell(50,10,row['Fp'],1);
+//$pdf ->Cell(50,10,'',1);
+//$pdf ->Cell(50,10,'',1);
+$pdf->Ln();
+}
+ $pdf->Output('D','ReporeSemanal.pdf');
+ exit;
+}
 </script>

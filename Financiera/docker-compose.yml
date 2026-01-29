@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  app:
+    build: .
+    container_name: financiera_app
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - mariadb
+
+  mariadb:
+    image: mariadb:10.6
+    container_name: financiera_db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: droopyst_testFinanciera
+      MYSQL_USER: droopyst_test
+      MYSQL_PASSWORD: M3nd0z@2020.
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./Bd/financiera.sql:/docker-entrypoint-initdb.d/financiera.sql
+    ports:
+      - "3306:3306"
+
+volumes:
+  db_data:

@@ -1867,3 +1867,168 @@
 
 )
 
+[20-Jul-2025 20:15:03 America/Mexico_City] PHP Notice:  Only variables should be passed by reference in /home/droopyst/public_html/efloresrTest/Financiera/login.php on line 16
+[20-Jul-2025 20:15:03 America/Mexico_City] Intento de inicio de sesión fallido para el usuario: admin
+[20-Jul-2025 20:15:28 America/Mexico_City] PHP Notice:  Only variables should be passed by reference in /home/droopyst/public_html/efloresrTest/Financiera/login.php on line 16
+[20-Jul-2025 20:15:28 America/Mexico_City] Usuario liamaron (vendedor) ha iniciado sesión exitosamente
+[20-Jul-2025 20:15:29 America/Mexico_City] Notificaciones procesadas: Array
+(
+    [0] => Array
+        (
+            [nombre_cliente] => Eduardo Brandon Flores Ramirez
+            [monto] => 20000.00
+            [estado_solicitud] => Aprobado
+            [fecha] => 2024-12-21 04:07:39
+        )
+
+    [1] => Array
+        (
+            [nombre_cliente] => Eduardo Brandon Flores Ramirez
+            [monto] => 20000.00
+            [estado_solicitud] => Aprobado
+            [fecha] => 2024-12-14 04:10:12
+        )
+
+)
+
+[20-Jul-2025 20:16:14 America/Mexico_City] PHP Notice:  Only variables should be passed by reference in /home/droopyst/public_html/efloresrTest/Financiera/login.php on line 16
+[20-Jul-2025 20:16:14 America/Mexico_City] Usuario admin (master) ha iniciado sesión exitosamente
+[20-Jul-2025 20:16:14 America/Mexico_City] Notificaciones procesadas: Array
+(
+    [0] => Array
+        (
+            [nombre_cliente] => Eduardo Brandon Flores Ramirez
+            [monto] => 20000.00
+            [estado_solicitud] => Aprobado
+            [fecha] => 2024-12-21 04:07:39
+        )
+
+    [1] => Array
+        (
+            [nombre_cliente] => Eduardo Brandon Flores Ramirez
+            [monto] => 20000.00
+            [estado_solicitud] => Aprobado
+            [fecha] => 2024-12-14 04:10:12
+        )
+
+)
+
+[20-Jul-2025 20:16:14 America/Mexico_City] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in /home/droopyst/public_html/efloresrTest/Financiera/index.php on line 150
+[20-Jul-2025 20:16:14 America/Mexico_City] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in /home/droopyst/public_html/efloresrTest/Financiera/index.php on line 150
+[19-Aug-2025 10:27:18 America/Mexico_City] PHP Notice:  Only variables should be passed by reference in /home/droopyst/public_html/efloresrTest/Financiera/login.php on line 16
+[19-Aug-2025 10:27:18 America/Mexico_City] Intento de inicio de sesión fallido para el usuario: admin
+[28-Aug-2025 23:01:47 America/Mexico_City] PHP Notice:  Only variables should be passed by reference in /home/droopyst/public_html/efloresrTest/Financiera/login.php on line 16
+[28-Aug-2025 23:01:47 America/Mexico_City] Intento de inicio de sesión fallido para el usuario: admin
+[28-Aug-2025 23:02:11 America/Mexico_City] PHP Notice:  Only variables should be passed by reference in /home/droopyst/public_html/efloresrTest/Financiera/login.php on line 16
+[28-Aug-2025 23:02:11 America/Mexico_City] Usuario admin (master) ha iniciado sesión exitosamente
+[28-Aug-2025 23:02:11 America/Mexico_City] Notificaciones procesadas: Array
+(
+    [0] => Array
+        (
+            [nombre_cliente] => Eduardo Brandon Flores Ramirez
+            [monto] => 20000.00
+            [estado_solicitud] => Aprobado
+            [fecha] => 2024-12-21 04:07:39
+        )
+
+    [1] => Array
+        (
+            [nombre_cliente] => Eduardo Brandon Flores Ramirez
+            [monto] => 20000.00
+            [estado_solicitud] => Aprobado
+            [fecha] => 2024-12-14 04:10:12
+        )
+
+)
+
+[28-Aug-2025 23:02:11 America/Mexico_City] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in /home/droopyst/public_html/efloresrTest/Financiera/index.php on line 150
+[28-Aug-2025 23:02:11 America/Mexico_City] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in /home/droopyst/public_html/efloresrTest/Financiera/index.php on line 150
+[28-Aug-2025 23:02:26 America/Mexico_City] ID del vendedor actual: 1
+[28-Aug-2025 23:02:26 America/Mexico_City] Número de préstamos encontrados: 0
+[28-Aug-2025 23:02:26 America/Mexico_City] No se encontraron préstamos sin pagarés para el vendedor ID: 1
+[28-Aug-2025 23:02:27 America/Mexico_City] ID del vendedor actual: 1
+[28-Aug-2025 23:02:27 America/Mexico_City] Número de préstamos encontrados: 0
+[28-Aug-2025 23:02:27 America/Mexico_City] No se encontraron préstamos sin pagarés para el vendedor ID: 1
+[28-Aug-2025 23:02:39 America/Mexico_City] Tipo de usuario: master
+[28-Aug-2025 23:02:39 America/Mexico_City] ID de usuario: 1
+[28-Aug-2025 23:02:39 America/Mexico_City] SQL Query: SELECT 
+        c.*,
+        COALESCE(p.total_prestamos, 0) as total_prestamos,
+        u.nombre as nombre_vendedor
+    FROM clientes c
+    LEFT JOIN usuarios u ON c.id_vendedor = u.id
+    LEFT JOIN (
+        SELECT cliente_id, COUNT(*) as total_prestamos 
+        FROM prestamos 
+        GROUP BY cliente_id
+    ) p ON c.id = p.cliente_id ORDER BY c.id DESC
+[28-Aug-2025 23:02:39 America/Mexico_City] Número de clientes encontrados: 1
+[28-Aug-2025 23:02:39 America/Mexico_City] Tipo de usuario: master
+[28-Aug-2025 23:06:38 America/Mexico_City] PHP Notice:  Only variables should be passed by reference in /home/droopyst/public_html/efloresrTest/Financiera/login.php on line 16
+[28-Aug-2025 23:06:38 America/Mexico_City] Usuario admin (master) ha iniciado sesión exitosamente
+[28-Aug-2025 23:06:38 America/Mexico_City] Notificaciones procesadas: Array
+(
+    [0] => Array
+        (
+            [nombre_cliente] => Eduardo Brandon Flores Ramirez
+            [monto] => 20000.00
+            [estado_solicitud] => Aprobado
+            [fecha] => 2024-12-21 04:07:39
+        )
+
+    [1] => Array
+        (
+            [nombre_cliente] => Eduardo Brandon Flores Ramirez
+            [monto] => 20000.00
+            [estado_solicitud] => Aprobado
+            [fecha] => 2024-12-14 04:10:12
+        )
+
+)
+
+[28-Aug-2025 23:06:38 America/Mexico_City] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in /home/droopyst/public_html/efloresrTest/Financiera/index.php on line 150
+[28-Aug-2025 23:06:38 America/Mexico_City] PHP Deprecated:  htmlspecialchars(): Passing null to parameter #1 ($string) of type string is deprecated in /home/droopyst/public_html/efloresrTest/Financiera/index.php on line 150
+[28-Aug-2025 23:09:14 America/Mexico_City] ID del vendedor actual: 1
+[28-Aug-2025 23:09:14 America/Mexico_City] Número de préstamos encontrados: 0
+[28-Aug-2025 23:09:14 America/Mexico_City] No se encontraron préstamos sin pagarés para el vendedor ID: 1
+[28-Aug-2025 23:09:55 America/Mexico_City] Tipo de usuario: master
+[28-Aug-2025 23:09:55 America/Mexico_City] ID de usuario: 1
+[28-Aug-2025 23:09:55 America/Mexico_City] SQL Query: SELECT 
+        c.*,
+        COALESCE(p.total_prestamos, 0) as total_prestamos,
+        u.nombre as nombre_vendedor
+    FROM clientes c
+    LEFT JOIN usuarios u ON c.id_vendedor = u.id
+    LEFT JOIN (
+        SELECT cliente_id, COUNT(*) as total_prestamos 
+        FROM prestamos 
+        GROUP BY cliente_id
+    ) p ON c.id = p.cliente_id ORDER BY c.id DESC
+[28-Aug-2025 23:09:55 America/Mexico_City] Número de clientes encontrados: 1
+[28-Aug-2025 23:09:55 America/Mexico_City] Tipo de usuario: master
+[28-Aug-2025 23:10:59 America/Mexico_City] ID del vendedor actual: 1
+[28-Aug-2025 23:10:59 America/Mexico_City] Número de préstamos encontrados: 0
+[28-Aug-2025 23:10:59 America/Mexico_City] No se encontraron préstamos sin pagarés para el vendedor ID: 1
+[28-Aug-2025 23:29:44 America/Mexico_City] ID del vendedor actual: 1
+[28-Aug-2025 23:29:44 America/Mexico_City] Número de préstamos encontrados: 0
+[28-Aug-2025 23:29:44 America/Mexico_City] No se encontraron préstamos sin pagarés para el vendedor ID: 1
+[28-Aug-2025 23:29:51 America/Mexico_City] Tipo de usuario: master
+[28-Aug-2025 23:29:51 America/Mexico_City] ID de usuario: 1
+[28-Aug-2025 23:29:51 America/Mexico_City] SQL Query: SELECT 
+        c.*,
+        COALESCE(p.total_prestamos, 0) as total_prestamos,
+        u.nombre as nombre_vendedor
+    FROM clientes c
+    LEFT JOIN usuarios u ON c.id_vendedor = u.id
+    LEFT JOIN (
+        SELECT cliente_id, COUNT(*) as total_prestamos 
+        FROM prestamos 
+        GROUP BY cliente_id
+    ) p ON c.id = p.cliente_id ORDER BY c.id DESC
+[28-Aug-2025 23:29:51 America/Mexico_City] Número de clientes encontrados: 1
+[28-Aug-2025 23:29:51 America/Mexico_City] Tipo de usuario: master
+[28-Aug-2025 23:29:57 America/Mexico_City] ID del vendedor actual: 1
+[28-Aug-2025 23:29:57 America/Mexico_City] Número de préstamos encontrados: 0
+[28-Aug-2025 23:29:57 America/Mexico_City] No se encontraron préstamos sin pagarés para el vendedor ID: 1
+[24-Sep-2025 22:46:14 America/Mexico_City] PHP Notice:  Only variables should be passed by reference in /home/droopyst/public_html/efloresrTest/Financiera/login.php on line 16
+[24-Sep-2025 22:46:14 America/Mexico_City] Intento de inicio de sesión fallido para el usuario: mendoza

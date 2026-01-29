@@ -335,3 +335,66 @@ Stack trace:
 
 [13-Apr-2025 19:11:49 America/Mexico_City] Total registros encontrados: 2
 [13-Apr-2025 19:11:49 America/Mexico_City] Registros en página actual: 2
+[28-Aug-2025 23:02:33 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_prestamos.php on line 3
+[28-Aug-2025 23:02:33 America/Mexico_City] Datos recibidos: Array
+(
+    [pagina] => 1
+    [registros_por_pagina] => 10
+)
+
+[28-Aug-2025 23:02:33 America/Mexico_City] SQL Query: SELECT 
+                p.id,
+                p.monto,
+                p.plazo,
+                p.tasa_interes,
+                p.estado,
+                p.fecha_solicitud,
+                p.estado_solicitud,
+                c.nombre_completo as nombre_cliente,
+                c.id_vendedor
+            FROM prestamos p
+            JOIN clientes c ON p.cliente_id = c.id
+            WHERE 1=1 ORDER BY p.fecha_solicitud DESC LIMIT ? OFFSET ?
+[28-Aug-2025 23:02:33 America/Mexico_City] Parámetros: Array
+(
+    [0] => 10
+    [1] => 0
+)
+
+[28-Aug-2025 23:02:33 America/Mexico_City] Total registros encontrados: 2
+[28-Aug-2025 23:02:33 America/Mexico_City] Registros en página actual: 2
+[28-Aug-2025 23:02:34 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_vendedores.php on line 3
+[28-Aug-2025 23:02:34 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_prestamos_pendientes.php on line 3
+[28-Aug-2025 23:02:36 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_usuarios.php on line 3
+[28-Aug-2025 23:09:45 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_usuarios.php on line 3
+[28-Aug-2025 23:29:53 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_usuarios.php on line 3
+[28-Aug-2025 23:29:54 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_vendedores.php on line 3
+[28-Aug-2025 23:29:54 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_prestamos_pendientes.php on line 3
+[28-Aug-2025 23:29:55 America/Mexico_City] PHP Notice:  session_start(): Ignoring session_start() because a session is already active in /home/droopyst/public_html/efloresrTest/Financiera/functions/obtener_prestamos.php on line 3
+[28-Aug-2025 23:29:55 America/Mexico_City] Datos recibidos: Array
+(
+    [pagina] => 1
+    [registros_por_pagina] => 10
+)
+
+[28-Aug-2025 23:29:55 America/Mexico_City] SQL Query: SELECT 
+                p.id,
+                p.monto,
+                p.plazo,
+                p.tasa_interes,
+                p.estado,
+                p.fecha_solicitud,
+                p.estado_solicitud,
+                c.nombre_completo as nombre_cliente,
+                c.id_vendedor
+            FROM prestamos p
+            JOIN clientes c ON p.cliente_id = c.id
+            WHERE 1=1 ORDER BY p.fecha_solicitud DESC LIMIT ? OFFSET ?
+[28-Aug-2025 23:29:55 America/Mexico_City] Parámetros: Array
+(
+    [0] => 10
+    [1] => 0
+)
+
+[28-Aug-2025 23:29:55 America/Mexico_City] Total registros encontrados: 2
+[28-Aug-2025 23:29:55 America/Mexico_City] Registros en página actual: 2
